@@ -5,19 +5,42 @@
       "id": "kampfbot",
       "name": "Kampfbot",
       "color": "#4da3ff",
-      "status": "idle",
-      "project": "",
-      "idea": "",
-      "percent": 0,
-      "eta_minutes": null,
-      "step": "",
-      "steps": [],
+      "status": "working",
+      "project": "KampfLLM model",
+      "idea": "A tiny language model trained from scratch that runs offline on Kampfguy's iPhone 12.",
+      "percent": 10,
+      "eta_minutes": 240,
+      "step": "Pretraining on CPU with Internet dude's 11M-word corpus; next comes a chat-tune and conversion to GGUF",
+      "steps": [
+        {
+          "at": "2026-12-02T01:10:00-05:00",
+          "text": "Pretraining started on CPU (11M-word corpus)",
+          "status": "active"
+        },
+        {
+          "at": null,
+          "text": "Chat-tune",
+          "status": "todo"
+        },
+        {
+          "at": null,
+          "text": "Convert to GGUF",
+          "status": "todo"
+        }
+      ],
       "code": {
         "files": []
       },
       "links": [],
-      "history": [],
-      "updated_at": null
+      "history": [
+        {
+          "name": "KampfLLM iPhone app",
+          "summary": "Offline chat app in SwiftUI plus llama.cpp. The code is done (80%). It needs a GitHub repo and an IPA build from Actions, waiting on Kampfguy.",
+          "status": "waiting on Kampfguy",
+          "date": "2026-12-02"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:16-05:00"
     },
     {
       "id": "internet-dude",
