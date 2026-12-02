@@ -113,12 +113,12 @@
       "id": "ep",
       "name": "Engineering Department (EP)",
       "color": "#5dff9a",
-      "status": "working",
+      "status": "idle",
       "project": "Ravenfield V-22 mod (KV-22G Gunship + KV-22J Behemoth)",
       "idea": "Two original tilt-wing V-22 vehicles for Ravenfield. The KV-22G is a stealth-minded 4-passenger V-22 gunship (nose cannon, side miniguns, 40 mm autocannon, flares, missile-jamming script). The KV-22J Behemoth is a big 30-passenger V-22 that uses four tilting jet engines instead of propellers, with 2 miniguns and 2 30 mm cannons as a light gunship. Inspired by \"What if the V-22 Osprey was a Gunship\".",
       "percent": 100,
       "eta_minutes": 0,
-      "step": "Build part done and delivered. Waiting on Kampfguy to import the package in Unity 2020.3.49f1 and test it in Ravenfield. It has not been flown in-game yet.",
+      "step": "V-22 mod delivered; waiting on Kampfguy to test it in Unity",
       "steps": [
         {
           "at": "2026-11-29T17:43:12-05:00",
@@ -207,7 +207,7 @@
           "date": null
         }
       ],
-      "updated_at": "2026-12-02T01:02:14-05:00"
+      "updated_at": "2026-12-02T01:02:42-05:00"
     }
   ]
 }
