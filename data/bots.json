@@ -69,14 +69,21 @@
       "idea": "",
       "percent": 0,
       "eta_minutes": null,
-      "step": "",
+      "step": "Waiting on Kampfguy's feedback on KampfOS 1.0",
       "steps": [],
       "code": {
         "files": []
       },
       "links": [],
-      "history": [],
-      "updated_at": null
+      "history": [
+        {
+          "name": "KampfOS 1.0",
+          "summary": "A macOS-style custom OS for VirtualBox with Kompass, the Kompass Store, Kugel Mail, YouTube, VLC, a KampfScript editor, and .exe support through Wine. The OVA is at C:\\Users\\probi\\KampfOS\\KampfOS-1.0.ova.",
+          "status": "done, awaiting feedback",
+          "date": "2026-12-02"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:23-05:00"
     },
     {
       "id": "modder",
