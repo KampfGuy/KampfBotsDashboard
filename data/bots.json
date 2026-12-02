@@ -130,14 +130,26 @@
       "idea": "",
       "percent": 0,
       "eta_minutes": null,
-      "step": "",
+      "step": "Waiting on Kampfguy's headset testing and game idea",
       "steps": [],
       "code": {
         "files": []
       },
-      "links": [],
-      "history": [],
-      "updated_at": null
+      "links": [
+        {
+          "label": "lovr-vr-starter repo",
+          "url": "https://github.com/KampfGuy/lovr-vr-starter"
+        }
+      ],
+      "history": [
+        {
+          "name": "LÖVR VR multiplayer starter",
+          "summary": "A code-only Lua VR game base with two-controller and one-controller movement plus enet multiplayer.",
+          "status": "done, awaiting testing",
+          "date": "2026-12-02"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:31-05:00"
     },
     {
       "id": "ep",
