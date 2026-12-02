@@ -272,25 +272,70 @@
       "name": "Modder",
       "color": "#ffcf4d",
       "status": "idle",
-      "project": "",
-      "idea": "",
-      "percent": 0,
-      "eta_minutes": null,
-      "step": "Waiting on Kampfguy's FPS feedback for pmwperf v1.0.0",
-      "steps": [],
+      "project": "PMWeather Performance Boost (pmwperf 1.0.0)",
+      "idea": "A client-side NeoForge 1.21.1 companion mod for ProtoManly's Weather that makes its volumetric clouds cheaper: lower render resolution, frame reuse, a cloud shader patch with fewer raymarch steps, and fewer particles. Aimed at Kampfguy's Intel HD 4600 PC.",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "Built and delivered. It ran in a real NeoForge client with PMWeather 0.17.21 (about 45% more FPS in a software-renderer test) but has not been run on an Intel HD 4600, so real FPS is unknown.",
+      "steps": [
+        {
+          "at": "2026-12-01T15:05:22-05:00",
+          "text": "Kampfguy asked for a mod so Protomanly's Weather loads a world without crashing",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T15:08:37-05:00",
+          "text": "Diagnosed a likely Veil lighting shader crash on Intel HD 4600",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T15:50:56-05:00",
+          "text": "Kampfguy said the newest PMWeather no longer crashes on lowest settings, and asked for a performance mod instead",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T16:07:55-05:00",
+          "text": "First build compiled; testing it against PMWeather 0.17.21",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T16:29:57-05:00",
+          "text": "Delivered pmwperf-1.0.0.jar with 4 mixins applied and presets LOW_END, ULTRA_LOW and BALANCED",
+          "status": "done"
+        }
+      ],
       "code": {
-        "files": []
+        "files": [
+          {
+            "path": "README.md",
+            "content": "# PMWeather Performance Boost (pmwperf) 1.0.0 — By: Kampfguy\n\nClient-side NeoForge 1.21.1 (Java 21) companion mod for ProtoManly's Weather 0.17.x.\nMIT licensed. It does not contain or redistribute any PMWeather or Veil code or files.\n\n## Install\n1. NeoForge 1.21.1 (21.1.x) + ProtoManly's Weather 0.17.21-alpha (tested) from Modrinth.\n2. Drop `pmwperf-1.0.0.jar` in `.minecraft/mods` (or your instance's mods folder). Client only; servers don't need it.\n3. Start the game once. Settings: `config/pmwperf-client.toml` (preset `LOW_END` by default).\n\n## Presets (`preset = ...`)\n| | ULTRA_LOW | LOW_END (default) | BALANCED |\n|---|---|---|---|\n| volumetricsMode | OFF | STORMS_ONLY | FULL |\n| render scale divisor | 6 | 5 | 4 |\n| max raymarch steps | 48 | 64 | 100 |\n| cloud view distance | 2500 | 3500 | 5000 |\n| cloud update interval | 3 | 2 | 2 |\n| max particles | 600 | 1500 | 4000 |\n| particle distance | 96 | 160 | 256 |\n| rain density | 5 | 10 | 20 |\n`CUSTOM` uses every individual option in the file. Restart after changing preset.\nShader options (steps / view distance) need a restart or F3+T.\n\n## Recommended Minecraft settings for Intel HD 4600\nSodium 0.8.12+ (PMWeather needs that version or newer), render distance 6–8, simulation distance 6,\nGraphics Fast, Clouds Off, Smooth Lighting Off, Particles Decreased, Max FPS Unlimited, VSync Off,\nJava heap -Xmx3G to -Xmx4G.\n\n## Build\nNeeds JDK 21. Put Veil's `glsl-processor-0.2.3.jar` (found inside Veil's jar at META-INF/jarjar) in `libs/`, then `./gradlew build`.\n"
+          },
+          {
+            "path": "FrameReuse.java",
+            "content": "package com.kampfguy.pmwperf;\n\nimport net.minecraft.client.Camera;\nimport net.minecraft.client.Minecraft;\nimport net.minecraft.world.phys.Vec3;\nimport org.joml.Vector3f;\n\n/**\n * Decides, once per frame, whether the expensive cloud raymarch pass may be skipped and the previous\n * cloud image reused. Re-renders whenever the camera turns/moves past a threshold or the window resizes.\n * By: Kampfguy\n */\npublic final class FrameReuse {\n    public static boolean skipCloudsThisFrame = false;\n\n    private static int framesSinceRender = 1000;\n    private static final Vector3f lastLook = new Vector3f();\n    private static Vec3 lastPos = Vec3.ZERO;\n    private static int lastW = -1, lastH = -1;\n    private static boolean forceNext = true;\n\n    private FrameReuse() {}\n\n    public static void forceRender() { forceNext = true; }\n\n    /** Called from VolumeShader.pre (once per frame while the volumes pipeline runs). */\n    public static void decide() {\n        skipCloudsThisFrame = false;\n        try {\n            int interval = Settings.enabled ? Settings.cloudUpdateInterval : 1;\n            Minecraft mc = Minecraft.getInstance();\n            Camera cam = mc.gameRenderer.getMainCamera();\n            Vector3f look = cam.getLookVector();\n            Vec3 pos = cam.getPosition();\n            int w = mc.getWindow().getWidth(), h = mc.getWindow().getHeight();\n\n            boolean mustRender = forceNext || interval <= 1 || framesSinceRender + 1 >= interval\n                    || w != lastW || h != lastH;\n            if (!mustRender) {\n                float dot = Math.max(-1f, Math.min(1f, look.dot(lastLook)));\n                double turnDeg = Math.toDegrees(Math.acos(dot));\n                if (turnDeg > Settings.reuseMaxTurnDegrees || pos.distanceTo(lastPos) > Settings.reuseMaxMoveBlocks) {\n                    mustRender = true;\n                }\n            }\n\n            if (mustRender) {\n                framesSinceRender = 0;\n                lastLook.set(look);\n                lastPos = pos;\n                lastW = w; lastH = h;\n                forceNext = false;\n            } else {\n                framesSinceRender++;\n                skipCloudsThisFrame = true;\n            }\n        } catch (Throwable t) {\n            skipCloudsThisFrame = false;\n        }\n    }\n}\n"
+          },
+          {
+            "path": "CloudShaderPatch.java",
+            "content": "package com.kampfguy.pmwperf;\n\nimport foundry.veil.api.client.render.shader.processor.ShaderPreProcessor;\nimport foundry.veil.platform.VeilEventPlatform;\nimport io.github.ocelot.glslprocessor.api.node.GlslNode;\nimport io.github.ocelot.glslprocessor.api.node.GlslTree;\nimport net.minecraft.resources.ResourceLocation;\n\n/**\n * Edits PMWeather's cloud raymarch shader in memory while Veil compiles it (nothing is copied or shipped):\n * lowers the max raymarch step count and the cloud view distance.\n * By: Kampfguy\n */\npublic final class CloudShaderPatch implements ShaderPreProcessor {\n    private static final ResourceLocation CLOUDS = ResourceLocation.fromNamespaceAndPath(\"pmweather\", \"clouds\");\n    private static boolean loggedMissing = false;\n\n    private CloudShaderPatch() {}\n\n    static void register() {\n        VeilEventPlatform.INSTANCE.onVeilAddShaderProcessors((provider, registry) ->\n                registry.addPreprocessor(new CloudShaderPatch(), false));\n    }\n\n    @Override\n    public void modify(Context ctx, GlslTree tree) {\n        try {\n            if (!Settings.enabled || !ctx.isSourceFile() || !ctx.isFragment() || !CLOUDS.equals(ctx.name())) return;\n\n            boolean steps = tree.field(\"maxSteps\").map(f -> {\n                f.setInitializer(GlslNode.intConstant(Settings.maxRaymarchSteps));\n                return true;\n            }).orElse(false);\n\n            boolean dist = tree.field(\"renderDistance\").map(f -> {\n                f.setInitializer(GlslNode.floatConstant(Settings.cloudViewDistance));\n                return true;\n            }).orElse(false);\n\n            if (Settings.logStatus || ((!steps || !dist) && !loggedMissing)) {\n                PMWPerf.LOGGER.info(\"[PMWPerf] pmweather:clouds shader patch: maxSteps={} ({}), renderDistance={} ({})\",\n                        Settings.maxRaymarchSteps, steps ? \"applied\" : \"NOT FOUND\",\n                        Settings.cloudViewDistance, dist ? \"applied\" : \"NOT FOUND\");\n                if (!steps || !dist) loggedMissing = true;\n            }\n        } catch (Throwable t) {\n            PMWPerf.LOGGER.warn(\"[PMWPerf] Cloud shader patch skipped: {}\", t.toString());\n        }\n    }\n}\n"
+          }
+        ]
       },
       "links": [],
       "history": [
         {
-          "name": "PMWeather Performance Boost (pmwperf v1.0.0)",
-          "summary": "A client-side NeoForge 1.21.1 companion mod that raises ProtoManly's Weather FPS on an Intel HD 4600. The jar is delivered; source in /workspace/pmw-perf/.",
-          "status": "done, awaiting feedback",
-          "date": "2026-12-02"
+          "name": "PMWeather Performance Boost",
+          "summary": "Companion performance mod, v1.0.0, MIT, with presets and a client config.",
+          "status": "delivered",
+          "date": "2026-12-01"
+        },
+        {
+          "name": "PMWeather crash fix",
+          "summary": "Looked into the world-load crash; set aside after Kampfguy found the newest PMWeather loads on the lowest settings.",
+          "status": "stopped",
+          "date": "2026-12-01"
         }
       ],
-      "updated_at": "2026-12-02T01:10:31-05:00"
+      "updated_at": "2026-12-02T01:10:49-05:00"
     },
     {
       "id": "game-designer",
