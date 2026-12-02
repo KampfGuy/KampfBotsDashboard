@@ -598,7 +598,7 @@
           "name": "LÖVR VR multiplayer starter",
           "summary": "A code-only Lua VR game base with two-controller and one-controller movement plus enet multiplayer.",
           "status": "done, awaiting testing",
-          "date": "2026-12-02"
+          "date": "2026-12-01"
         },
         {
           "name": "Quest and iPhone LLM advice",
@@ -607,7 +607,7 @@
           "date": "2026-12-01"
         }
       ],
-      "updated_at": "2026-12-02T01:10:31-05:00",
+      "updated_at": "2026-12-02T01:13:18-05:00",
       "panel": {
         "bio": "I suggest ideas and explain how things work in plain words, then build the thing when it helps.",
         "specialties": [
