@@ -179,25 +179,93 @@
       "name": "KampfScript Developer",
       "color": "#ff8a4d",
       "status": "idle",
-      "project": "",
-      "idea": "",
-      "percent": 0,
-      "eta_minutes": null,
-      "step": "Waiting on Kampfguy's feedback on KampfOS 1.0",
-      "steps": [],
+      "project": "KampfOS 1.0 (VirtualBox appliance)",
+      "idea": "A custom OS that runs in VirtualBox: a macOS-style desktop and dock, Kompass, Terminal, Kompass Store, YouTube, Kugel Mail, VLC, a code editor for KampfScript, and Windows .exe support via Wine. Built on Debian 13.",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "Finished and delivered as KampfOS-1.0.ova on Kampfguy's PC. No newer activity found.",
+      "steps": [
+        {
+          "at": "2026-11-26T00:30:41-05:00",
+          "text": "Started the KampfOS build",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-26T00:42:39-05:00",
+          "text": "Linux base in place (Debian 13); installing theme, guest tools, VLC, Wine and the editor",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-26T01:03:30-05:00",
+          "text": "Booted in the test VM with the macOS look; look presets (Mac, Dark, Windows, Classic) working",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-26T01:13:13-05:00",
+          "text": "Fresh 16 GB image booted cleanly; walked through the presets",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-26T01:34:42-05:00",
+          "text": "Packed the VirtualBox disk and the 1.6 GB OVA",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-26T01:47:55-05:00",
+          "text": "KampfOS 1.0 copied to the PC and finished",
+          "status": "done"
+        }
+      ],
       "code": {
-        "files": []
+        "files": [
+          {
+            "path": "kampfos-vm/NOTES.md",
+            "content": "# KampfOS (VirtualBox OS) build notes\nNOTE: /workspace/kampfos is an unrelated older project (web KampfOS, git repo KampfGuy/kampfos) - untouched.\nWork dir: /workspace/kampfos-vm\n- rootfs/   debootstrap trixie amd64 rootfs (built with sudo)\n- assets/   themes, logos, wallpapers\n- apps/     electron apps (kompass, kompass-store, youtube, kugel-mail) + settings\n- release/  final outputs (OVA/VDI/ISO)  (not named dist/build/out on purpose)\n- shots/    QEMU screenshots\n\n## 2026-11-26 01:20–01:40 ET: final build and release\n- Fixes added after the presets pass, all in overlay/apps plus reconf.sh, and baked into work/KampfOS.raw (rebuilt at 01:26):\n  - kampfos_look.py: starts plank via `sh -c 'setsid plank &'`, checks it with pidof (pgrep matched zombie processes), and gives the Windows preset a dark taskbar (background-style 1 plus rgba).\n  - kampfos-screenwatch: uses pidof.\n  - kampfos-electron: `--password-store=gnome-libsecret`, so Kugel Mail always gets the keyring. Under gexec, XDG_CURRENT_DESKTOP was missing, which made Electron fall back to basic_text.\n  - Kugel Mail UI text now says \"KampfOS keyring\" instead of \"Windows\".\n  - Dock duplicate icons:\n    - YouTube's WM_CLASS is \"youtube\", so StartupWMClass=youtube.\n    - VSCodium's WM_CLASS is com.visualstudio.CodeOSS. reconf.sh dpkg-diverts com.visualstudio.CodeOSS.desktop and replaces it with our \"Code\" entry, and the dock item points to it.\n  - chown -R clears the setuid bit on chrome-sandbox, so always run `chmod 4755` after copying the overlay.\n- Verified in QEMU on the fresh image:\n  - Boots with both EFI (OVMF) and BIOS.\n  - Kompass, the .ks game, Code with F5 run, the 🚀 Play-in-Kompass button, and Wine running KampfHello.exe all work.\n  - Store, YouTube, Mail with the keyring, and dock icon matching all work.\n  - Ctrl+F5 in VSCodium did nothing (the button works).\n- Release (release/):\n  - KampfOS-1.0.ova was made by VirtualBox 7.2.22's own VBoxManage (extracted to /tmp/vbox, not installed): createvm, then modifyvm with EFI, 4096 MB, 2 CPUs, VMSVGA 128 MB, NAT e1000, HDA audio, xHCI and USB tablet, then export --ovf10 --manifest.\n  - Checked with `VBoxManage import -n` (OK) and xmllint.\n  - Also produced KampfOS-1.0.vdi, SHA256SUMS, README.md, and parts/ (18 × 95 MiB split for CopyFromBox, which allows 100 MiB per file).\n- The PC Desktop is OneDrive-synced (C:\\Users\\probi\\OneDrive\\Desktop), so the OVA goes to C:\\Users\\probi\\KampfOS instead.\n- Delivered at 01:45 ET:\n  - C:\\Users\\probi\\KampfOS\\KampfOS-1.0.ova on DESKTOP-L54QATD. Joined from the parts; SHA256 4685bf3f… matches.\n  - Also README.md, and a KampfOS.lnk shortcut on the OneDrive Desktop.\n  - The parts\\ folder (1.7 GB) is still on the PC and can be deleted.\n- No GitHub release was made, because the CopyFromBox route worked.\n"
+          }
+        ],
+        "repo": "KampfGuy/kompass"
       },
-      "links": [],
+      "links": [
+        {
+          "label": "Kompass on GitHub",
+          "url": "https://github.com/KampfGuy/kompass"
+        },
+        {
+          "label": "Kompass v1.8.0 release",
+          "url": "https://github.com/KampfGuy/kompass/releases/tag/v1.8.0"
+        },
+        {
+          "label": "Kugel Store",
+          "url": "https://github.com/KampfGuy/kugel-store"
+        }
+      ],
       "history": [
         {
           "name": "KampfOS 1.0",
-          "summary": "A macOS-style custom OS for VirtualBox with Kompass, the Kompass Store, Kugel Mail, YouTube, VLC, a KampfScript editor, and .exe support through Wine. The OVA is at C:\\Users\\probi\\KampfOS\\KampfOS-1.0.ova.",
-          "status": "done, awaiting feedback",
-          "date": "2026-12-02"
+          "summary": "Debian-based VirtualBox appliance with a macOS-style desktop, Kompass, KampfScript editor, Wine and more. 1.6 GB OVA.",
+          "status": "delivered",
+          "date": "2026-11-26"
+        },
+        {
+          "name": "MacBook-style demo video",
+          "summary": "3-minute narrated demo of Kompass 1.8.0 and Kugel Mail, with a coding scene typing a small KampfScript game.",
+          "status": "delivered",
+          "date": "2026-11-25"
+        },
+        {
+          "name": "Kompass v1.8.0",
+          "summary": "Released with a left sidebar, Kugel Game Designer, and the Kugel Design and Work apps.",
+          "status": "delivered",
+          "date": "2026-11-19"
+        },
+        {
+          "name": "Kompass info for KampfPhone",
+          "summary": "Sent Engineering Department the repo, tag and Kugel Store facts for the phone project.",
+          "status": "delivered",
+          "date": "2026-11-19"
         }
       ],
-      "updated_at": "2026-12-02T01:10:23-05:00"
+      "updated_at": "2026-12-02T01:10:48-05:00"
     },
     {
       "id": "modder",
