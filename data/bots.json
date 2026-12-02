@@ -342,11 +342,11 @@
       "name": "Game Designer",
       "color": "#ff5d8f",
       "status": "idle",
-      "project": "Long Drive (web game)",
+      "project": "",
       "idea": "A driving game about leaving rural Oklahoma in a white Toyota Camry. Side view with spinning wheels, a full-screen map at road forks, a 5-minute day/night cycle, fuel, hunger and thirst, gas stations. No tornadoes or weather.",
-      "percent": 100,
-      "eta_minutes": 0,
-      "step": "Live on GitHub Pages. Uses a drawn Camry until Kampfguy sends a real picture. Waiting for the next request.",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "Long Drive is finished and live",
       "steps": [
         {
           "at": "2026-12-01T14:39:37-05:00",
@@ -400,9 +400,29 @@
         {
           "label": "Long Drive design doc",
           "url": "https://cursor.com/canvas/store-99fdac0f-59ab-498b-b152-dfcd062cd8b9/bcaea42e-5d72-4334-9e84-419319c39add"
+        },
+        {
+          "label": "Play Long Drive",
+          "url": "https://kampfguy.github.io/long-drive/"
+        },
+        {
+          "label": "long-drive repo",
+          "url": "https://github.com/KampfGuy/long-drive"
         }
       ],
       "history": [
+        {
+          "name": "Company Forge",
+          "summary": "A business tycoon game in the Kugel Store.",
+          "status": "done",
+          "date": null
+        },
+        {
+          "name": "Long Drive",
+          "summary": "A mobile-first web road-trip survival game. You drive a white Camry from rural Oklahoma, pick roads at forks on a map, and manage fuel, hunger and thirst through a 5-minute day/night cycle.",
+          "status": "done, live",
+          "date": "2026-12-02"
+        },
         {
           "name": "Long Drive",
           "summary": "Browser driving game, live on GitHub Pages.",
@@ -422,7 +442,7 @@
           "date": "2026-11-19"
         }
       ],
-      "updated_at": "2026-12-02T01:10:49-05:00"
+      "updated_at": "2026-12-02T01:11:40-05:00"
     },
     {
       "id": "suggestor",
