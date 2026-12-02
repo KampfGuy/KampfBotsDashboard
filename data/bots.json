@@ -100,18 +100,79 @@
       "name": "Internet dude",
       "color": "#b07cff",
       "status": "idle",
-      "project": "",
-      "idea": "",
-      "percent": 0,
-      "eta_minutes": null,
-      "step": "",
-      "steps": [],
+      "project": "AI training corpus (6 zips)",
+      "idea": "A starter training corpus of openly licensed public texts for Kampfguy's other bot: Project Gutenberg books, Wikipedia articles and arXiv papers, as .txt and .pdf files plus a corpus.jsonl.",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "Finished and delivered. Waiting for the next request.",
+      "steps": [
+        {
+          "at": "2026-12-02T00:11:53-05:00",
+          "text": "Kampfguy picked public books and articles as the source",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:28:21-05:00",
+          "text": "69 Gutenberg books and 180 Wikipedia articles downloaded (about 113 MB)",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:28:49-05:00",
+          "text": "Downloading the arXiv papers, with a 170 MB cap on the zip",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:38:37-05:00",
+          "text": "Sent a 24 MB zip with corpus.jsonl (277 documents, about 11 million words)",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:40:27-05:00",
+          "text": "Split all .txt and .pdf files into 6 zips of 8 to 11 MB each and sent them",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:47:28-05:00",
+          "text": "Answered the total size: about 59.6 MB zipped, 113 MB unzipped",
+          "status": "done"
+        }
+      ],
       "code": {
-        "files": []
+        "files": [
+          {
+            "path": "README.txt",
+            "content": "Starter AI training corpus (openly licensed public texts)\n============================================================\n\nBuilt for Kampfguy as a general-purpose starter mix of public-domain books,\nCreative Commons Wikipedia articles, and openly available scholarly papers.\nThis is a convenience compilation of works published by others. It is not\na substitute for reading each source's license, and it is not legal advice.\n\nThe downloadable archive is /workspace/ai-training-corpus.zip (122.28 MiB), capped at 170 MiB so it can be sent in chat.\n\n\nWhat's in this folder\n---------------------\n  - Project Gutenberg: 69 documents, 9,219,163 words, 51,706,726 characters\n  - Wikipedia: 180 documents, 1,568,600 words, 10,061,928 characters\n  - arXiv: 28 documents, 356,626 words, 2,997,997 characters\n\n  TOTAL: 277 documents, 11,144,389 words, 64,766,651 characters\n\nLayout\n------\n  txt/gutenberg/          Cleaned UTF-8 text of Project Gutenberg books\n                          (Gutenberg header/footer boilerplate removed).\n  txt/gutenberg_raw/      Original downloaded Gutenberg files, unmodified.\n  txt/wikipedia/          Plain-text English Wikipedia articles (explaintext).\n  pdf/arxiv/              arXiv papers as PDF.\n  txt/arxiv_extracted/    UTF-8 text extracted from those PDFs with pdftotext\n                          (Poppler). Extraction can be imperfect (columns,\n                          equations, hyphenation, figures omitted).\n  corpus.txt              All cleaned/extracted documents in one file,\n                          separated by a DOCUMENT_BREAK delimiter.\n  corpus.jsonl            One JSON object per document:\n                          { \"text\", \"source\", \"title\", \"license\", \"url\" }\n  manifest.csv            Per-document source, license, URL, paths, word counts.\n  README.txt              This file.\n  build_corpus.py         The original download script.\n  finalize_and_zip.py     The script that finished metadata, extracts, and the zip.\n\n\nLicenses and attribution (please read)\n--------------------------------------\nCounts by recorded license:\n\n  - CC BY-SA 4.0 (English Wikipedia text): 180\n  - Public Domain (Project Gutenberg license; US public domain): 69\n  - arXiv.org perpetual non-exclusive license to distribute (https://arxiv.org/licenses/nonexclusive-distrib/1.0/): 19\n  - arXiv license: http://arxiv.org/licenses/assumed-1991-2003/: 7\n  - CC BY 4.0: 2\n\n1) Project Gutenberg books — public domain (United States)\n   These ebooks are provided by Project Gutenberg. The literary works\n   themselves are in the public domain in the United States. Project\n   Gutenberg's own trademark and the boilerplate header/footer are not\n   public domain; this corpus stores the official raw files separately\n   and ships a cleaned text with that boilerplate removed, as their\n   license permits for public-domain works.\n\n   If you redistribute Gutenberg-derived files, do not brand them as\n   \"Project Gutenberg\" ebooks unless you also comply with their full\n   license: https://www.gutenberg.org/policy/license.html\n\n   Source: https://www.gutenberg.org/\n   Files were fetched from official public mirrors (gutenberg.pglaf.org\n   and others) because www.gutenberg.org was temporarily in maintenance\n   when this corpus was built.\n\n2) English Wikipedia articles — CC BY-SA 4.0\n   Article text is licensed under the Creative Commons Attribution-\n   ShareAlike 4.0 International License:\n   https://creativecommons.org/licenses/by-sa/4.0/\n\n   Attribution: credit \"Wikipedia contributors\" and the article title,\n   and link to the article URL listed in manifest.csv (the \"URL\" field).\n   ShareAlike: if you adapt this Wikipedia text and distribute the\n   adaptation, you must license that adaptation under CC BY-SA 4.0\n   (or a compatible license) and keep attribution intact.\n\n   Wikipedia text was retrieved via the MediaWiki API (explaintext).\n   Article content changes over time; the snapshot URL is the live\n   article, not a dated permalink. Reuse guidance:\n   https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content\n\n3) arXiv papers — license varies by paper\n   Each paper remains copyright of its authors (or their institution)\n   unless the paper itself is dedicated to the public domain. arXiv\n   grants a perpetual, non-exclusive license to distribute the version\n   posted there; many authors additionally choose a Creative Commons\n   license. The exact license we recorded (from the arXiv abstract page)\n   is in manifest.csv and in each corpus.jsonl record.\n\n   - CC BY / CC BY-SA / CC0 papers may be redistributed under that\n     Creative Commons license, with attribution to the authors, title,\n     and arXiv URL / ID.\n   - CC BY-NC / CC BY-NC-SA papers may not be used commercially.\n   - Papers that only carry the default arXiv distribution license are\n     included here for personal / research training use. Redistributing\n     those PDFs in a new collection can be restricted; check\n     https://arxiv.org/help/license and the paper's abstract page.\n\n   Do not claim authorship of any paper. Abstracts, figures, and\n   extracted text should keep author attribution.\n\n   Source: https://arxiv.org/\n\n\nIntended use\n------------\nThis corpus is a small, legally conservative starter set for experimenting\nwith language-model training, continued pretraining, or retrieval. It is\nnot large enough or diverse enough to train a competitive general model\nfrom scratch. It mixes literary English, encyclopedic exposition, and\ntechnical academic prose on purpose.\n\nSuggested next steps if you want a larger corpus:\n  - More Gutenberg books via https://gutendex.com/ or Gutenberg bulk rsync\n  - Wikimedia dumps (enwiki articles) instead of live API snapshots\n  - arXiv bulk access: https://info.arxiv.org/help/bulk_data.html\n  - Other open collections: Internet Archive, PubMed Central open access,\n    Open Library, WikiBooks, etc.\n\n\nProvenance\n----------\nDownloaded automatically with polite delays and a descriptive User-Agent.\nProject Gutenberg files came from official public mirrors (the main site\nwas in maintenance). Wikipedia extracts came from the English Wikipedia\nMediaWiki API. arXiv metadata came from each paper's abstract page; PDFs\nfrom arxiv.org/pdf. Text was extracted from PDFs with Poppler's pdftotext.\n\nBuilt on: 2026-12-02 (America/New_York)\n"
+          }
+        ]
       },
       "links": [],
-      "history": [],
-      "updated_at": null
+      "history": [
+        {
+          "name": "AI training corpus",
+          "summary": "277 documents (69 Gutenberg books, 180 Wikipedia articles, 28 arXiv papers), about 11 million words, delivered as 6 zips. Two items were missing: Einstein's Relativity (Gutenberg was down) and one arXiv paper that was too big.",
+          "status": "delivered",
+          "date": "2026-12-02"
+        },
+        {
+          "name": "YouTube downloads",
+          "summary": "Six videos downloaded and re-encoded to fit size limits, 720p for the long ones.",
+          "status": "delivered",
+          "date": "2026-11-27"
+        },
+        {
+          "name": "Rich Responses connector",
+          "summary": "A separate connector that renders charts, timelines, flowcharts, maps, math and forms. 73 tests passed.",
+          "status": "delivered",
+          "date": "2026-10-24"
+        },
+        {
+          "name": "Text-to-speech app",
+          "summary": "Local app that turns text plus a mood into audio in one voice, about 15 to 20 seconds per line.",
+          "status": "delivered",
+          "date": "2026-10-15"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:48-05:00"
     },
     {
       "id": "kampfscript-developer",
