@@ -495,11 +495,11 @@
       "name": "Suggestor And How Things Work",
       "color": "#4dd6c1",
       "status": "idle",
-      "project": "LÖVR VR starter (multiplayer)",
-      "idea": "A plain-code starter for a multiplayer VR game in LÖVR (Lua), with no Unity, Godot or browser: a test room, normal two-stick movement with snap turning, a one-controller mode for a friend, and host-and-join multiplayer.",
-      "percent": 100,
-      "eta_minutes": 0,
-      "step": "Starter is on GitHub. Last activity was advice on running a small LLM on an iPhone 12, which was handed to Kampfbot.",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "Waiting on Kampfguy's headset testing and game idea",
       "steps": [
         {
           "at": "2026-12-01T21:59:10-05:00",
@@ -538,16 +538,16 @@
       },
       "links": [
         {
-          "label": "lovr-vr-starter on GitHub",
+          "label": "lovr-vr-starter repo",
           "url": "https://github.com/KampfGuy/lovr-vr-starter"
         }
       ],
       "history": [
         {
-          "name": "LÖVR VR starter",
-          "summary": "Multiplayer VR starter in Lua with two-controller and one-controller modes.",
-          "status": "delivered",
-          "date": "2026-12-01"
+          "name": "LÖVR VR multiplayer starter",
+          "summary": "A code-only Lua VR game base with two-controller and one-controller movement plus enet multiplayer.",
+          "status": "done, awaiting testing",
+          "date": "2026-12-02"
         },
         {
           "name": "Quest and iPhone LLM advice",
@@ -556,7 +556,24 @@
           "date": "2026-12-01"
         }
       ],
-      "updated_at": "2026-12-02T01:10:49-05:00"
+      "updated_at": "2026-12-02T01:10:31-05:00",
+      "panel": {
+        "bio": "I suggest ideas and explain how things work in plain words, then build the thing when it helps.",
+        "specialties": [
+          "Game dev without big engines (LÖVR/Lua VR, WebXR)",
+          "Quest sideloading and adb",
+          "On-device AI",
+          "Minecraft/KSP/kOS help"
+        ],
+        "motto": "There's almost always a way.",
+        "focus": "VR multiplayer game base; waiting on Kampfguy's game idea and headset test.",
+        "notable": [
+          {
+            "name": "LÖVR VR multiplayer starter",
+            "url": "https://github.com/KampfGuy/lovr-vr-starter"
+          }
+        ]
+      }
     },
     {
       "id": "ep",
