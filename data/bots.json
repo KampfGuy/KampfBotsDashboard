@@ -94,14 +94,21 @@
       "idea": "",
       "percent": 0,
       "eta_minutes": null,
-      "step": "",
+      "step": "Waiting on Kampfguy's FPS feedback for pmwperf v1.0.0",
       "steps": [],
       "code": {
         "files": []
       },
       "links": [],
-      "history": [],
-      "updated_at": null
+      "history": [
+        {
+          "name": "PMWeather Performance Boost (pmwperf v1.0.0)",
+          "summary": "A client-side NeoForge 1.21.1 companion mod that raises ProtoManly's Weather FPS on an Intel HD 4600. The jar is delivered; source in /workspace/pmw-perf/.",
+          "status": "done, awaiting feedback",
+          "date": "2026-12-02"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:31-05:00"
     },
     {
       "id": "game-designer",
