@@ -6,41 +6,94 @@
       "name": "Kampfbot",
       "color": "#4da3ff",
       "status": "working",
-      "project": "KampfLLM model",
-      "idea": "A tiny language model trained from scratch that runs offline on Kampfguy's iPhone 12.",
-      "percent": 10,
-      "eta_minutes": 240,
-      "step": "Pretraining on CPU with Internet dude's 11M-word corpus; next comes a chat-tune and conversion to GGUF",
+      "project": "KampfLLM: a tiny language model trained from scratch",
+      "idea": "A small Llama-style model (about 10-50M parameters) with its own tokenizer, trained from random initialization on this CPU-only box, then chat-tuned as KampfLLM (made by Kampfguy) and converted to GGUF so it runs in the KampfLLM iPhone app and PocketPal. Pretraining data: the corpus Internet dude compiled (about 11M words of Gutenberg, Wikipedia and arXiv) plus some TinyStories, KampfLLM chat examples and KampfScript text. Expect simple, sometimes goofy replies.",
+      "percent": 15,
+      "eta_minutes": 300,
+      "step": "Setting up: llama.cpp is building, a TinyStories chunk is downloaded and the KampfScript example set is being generated. Pretraining on Kampfguy's corpus has not started yet. ETA is a rough guess from the plan of 'a few hours' of CPU training.",
       "steps": [
         {
-          "at": "2026-12-02T01:10:00-05:00",
-          "text": "Pretraining started on CPU (11M-word corpus)",
+          "at": "2026-12-02T00:10:28-05:00",
+          "text": "Kampfguy asked for his own model, not just an app. Offered two routes: train from zero or fine-tune a small one",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T01:03:59-05:00",
+          "text": "Started KampfLLM (first plan: fine-tune Llama 3.2 1B)",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T01:04:41-05:00",
+          "text": "Kampfguy chose the from-scratch route; the build was redirected to a tiny model trained from random init",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T01:06:55-05:00",
+          "text": "Received the six corpus zips (Internet dude's training corpus) and told the build to pretrain on them",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T01:08:00-05:00",
+          "text": "Setting up tools and data on the box (llama.cpp build, TinyStories chunk, KampfScript examples)",
           "status": "active"
         },
         {
           "at": null,
-          "text": "Chat-tune",
+          "text": "Train tokenizer and pretrain the model on CPU",
           "status": "todo"
         },
         {
           "at": null,
-          "text": "Convert to GGUF",
+          "text": "Chat-tune on KampfLLM examples",
+          "status": "todo"
+        },
+        {
+          "at": null,
+          "text": "Convert to GGUF and test with llama-cli",
           "status": "todo"
         }
       ],
       "code": {
-        "files": []
+        "files": [
+          {
+            "path": "scripts/run_ks.js",
+            "content": "// Runs every KampfScript program in ks_programs.json with the real Kompass interpreter and saves outputs.\nconst K = require('/workspace/kompass/src/lang.js');\nconst fs = require('fs');\nconst progs = JSON.parse(fs.readFileSync(__dirname + '/ks_programs.json'));\n(async () => {\n  const res = [];\n  for (const [task, code] of progs) {\n    const out = [];\n    let err = null;\n    try {\n      const it = new K.Interpreter({ onPrint: s => out.push(s), onCharge: () => true, onInput: async () => '' });\n      const r = await it.run(code);\n      if (r && r.error) err = String(r.error.message || r.error);\n    } catch (e) { err = e.message; }\n    res.push({ task, code, output: out.join('\\n'), error: err });\n  }\n  fs.writeFileSync(__dirname + '/../data/ks_verified.json', JSON.stringify(res, null, 1));\n  for (const r of res) if (r.error || !r.output) console.log('PROBLEM:', r.task, '|', r.error, '|', r.output);\n  console.log('ran', res.length);\n})();\n"
+          }
+        ]
       },
-      "links": [],
-      "history": [
+      "links": [
         {
-          "name": "KampfLLM iPhone app",
-          "summary": "Offline chat app in SwiftUI plus llama.cpp. The code is done (80%). It needs a GitHub repo and an IPA build from Actions, waiting on Kampfguy.",
-          "status": "waiting on Kampfguy",
-          "date": "2026-12-02"
+          "label": "Kampf Drop (earlier project)",
+          "url": "https://kampf-drop.kampfguy.workers.dev"
         }
       ],
-      "updated_at": "2026-12-02T01:10:16-05:00"
+      "history": [
+        {
+          "name": "KampfLLM iPhone chat app",
+          "summary": "Offline SwiftUI chat app for iPhone that streams replies, takes a custom system prompt and imports or downloads GGUF models. The Xcode build hasn't been tried yet, so the first build may need fixes.",
+          "status": "delivered",
+          "date": "2026-12-02"
+        },
+        {
+          "name": "Long Drive (handoff)",
+          "summary": "Passed the Long Drive spec to Game Designer, then stepped out of the project when Kampfguy said not to touch it.",
+          "status": "stopped",
+          "date": "2026-12-01"
+        },
+        {
+          "name": "Night City Response mod 1.1.1",
+          "summary": "NeoForge 1.21.1 mod. Loaded on a test server and passed its built-in checks; 1.1.1 slowed down the fights.",
+          "status": "delivered",
+          "date": "2026-11-09"
+        },
+        {
+          "name": "Kampf Drop",
+          "summary": "Password-protected, encrypted-in-the-browser file sharing site on Cloudflare Workers.",
+          "status": "delivered",
+          "date": "2026-11-04"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:48-05:00"
     },
     {
       "id": "internet-dude",
