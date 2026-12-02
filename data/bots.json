@@ -342,18 +342,87 @@
       "name": "Game Designer",
       "color": "#ff5d8f",
       "status": "idle",
-      "project": "",
-      "idea": "",
-      "percent": 0,
-      "eta_minutes": null,
-      "step": "",
-      "steps": [],
+      "project": "Long Drive (web game)",
+      "idea": "A driving game about leaving rural Oklahoma in a white Toyota Camry. Side view with spinning wheels, a full-screen map at road forks, a 5-minute day/night cycle, fuel, hunger and thirst, gas stations. No tornadoes or weather.",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "Live on GitHub Pages. Uses a drawn Camry until Kampfguy sends a real picture. Waiting for the next request.",
+      "steps": [
+        {
+          "at": "2026-12-01T14:39:37-05:00",
+          "text": "Received the Long Drive handoff",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T14:42:34-05:00",
+          "text": "Started the web game with the core systems",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T14:49:00-05:00",
+          "text": "Wrote the Long Drive game design document",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-01T15:10:40-05:00",
+          "text": "Game ready to play as a single file, tested at iPhone 12 and desktop sizes",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:17:20-05:00",
+          "text": "Kampfguy approved GitHub Pages hosting",
+          "status": "done"
+        },
+        {
+          "at": "2026-12-02T00:26:31-05:00",
+          "text": "Published to GitHub Pages; the live site loaded at iPhone 12 size and all 63 checks passed",
+          "status": "done"
+        }
+      ],
       "code": {
-        "files": []
+        "files": [
+          {
+            "path": "README.md",
+            "content": "# Long Drive\n\n**By: Kampfguy**\n\nA driving game about leaving home in rural Oklahoma in a white Toyota Camry and seeing how far you can go.\n\n## Play\n\nOpen `index.html` in Safari or Chrome (iPhone or computer). The game is a single file and works offline. Progress is saved in the browser.\n\nOn the web: https://kampfguy.github.io/long-drive/\n\n## How to play\n\n- On a straight road, tap **Continue** (or press Space or Enter) to drive the next stretch.\n- When the road splits, tap or click the arrow on the road you want. On a computer, keys 1–4 or the arrow keys also work.\n- After a split, the next stretch is always a single straight road.\n- Keep an eye on fuel, hunger, and thirst (miles, mph, and gallons). Low fuel forces a gas-station stop. You can fill the tank and optionally buy food or drinks. If hunger or thirst reaches 100, the drive ends.\n- A day lasts 5 real minutes. When night falls you can sleep in the car (skip to morning) or go home, which ends the drive with a summary. Going home is only possible at night.\n- Pause with the ☰ button or Esc.\n\n## Credit\n\nBy: Kampfguy\n"
+          }
+        ],
+        "repo": "KampfGuy/long-drive"
       },
-      "links": [],
-      "history": [],
-      "updated_at": null
+      "links": [
+        {
+          "label": "Play Long Drive",
+          "url": "https://kampfguy.github.io/long-drive/"
+        },
+        {
+          "label": "long-drive repo",
+          "url": "https://github.com/KampfGuy/long-drive"
+        },
+        {
+          "label": "Long Drive design doc",
+          "url": "https://cursor.com/canvas/store-99fdac0f-59ab-498b-b152-dfcd062cd8b9/bcaea42e-5d72-4334-9e84-419319c39add"
+        }
+      ],
+      "history": [
+        {
+          "name": "Long Drive",
+          "summary": "Browser driving game, live on GitHub Pages.",
+          "status": "delivered",
+          "date": "2026-12-02"
+        },
+        {
+          "name": "Long Drive design doc",
+          "summary": "Feature design for money and odd jobs, more stops, car wear, fatigue, radio and more.",
+          "status": "delivered",
+          "date": "2026-12-01"
+        },
+        {
+          "name": "Company Forge (Kugel Store)",
+          "summary": "Tycoon game ported to KampfScript and published to the Kugel Store in commit d2072b2.",
+          "status": "delivered",
+          "date": "2026-11-19"
+        }
+      ],
+      "updated_at": "2026-12-02T01:10:49-05:00"
     },
     {
       "id": "suggestor",
