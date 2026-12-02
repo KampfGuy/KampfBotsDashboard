@@ -180,11 +180,11 @@
       "name": "KampfScript Developer",
       "color": "#ff8a4d",
       "status": "idle",
-      "project": "KampfOS 1.0 (VirtualBox appliance)",
-      "idea": "A custom OS that runs in VirtualBox: a macOS-style desktop and dock, Kompass, Terminal, Kompass Store, YouTube, Kugel Mail, VLC, a code editor for KampfScript, and Windows .exe support via Wine. Built on Debian 13.",
-      "percent": 100,
-      "eta_minutes": 0,
-      "step": "Finished and delivered as KampfOS-1.0.ova on Kampfguy's PC. No newer activity found.",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "Waiting on Kampfguy's feedback on KampfOS 1.0",
       "steps": [
         {
           "at": "2026-11-26T00:30:41-05:00",
@@ -243,9 +243,9 @@
       "history": [
         {
           "name": "KampfOS 1.0",
-          "summary": "Debian-based VirtualBox appliance with a macOS-style desktop, Kompass, KampfScript editor, Wine and more. 1.6 GB OVA.",
-          "status": "delivered",
-          "date": "2026-11-26"
+          "summary": "A macOS-style custom OS for VirtualBox with Kompass, the Kompass Store, Kugel Mail, YouTube, VLC, a KampfScript editor, and .exe support through Wine. The OVA is at C:\\Users\\probi\\KampfOS\\KampfOS-1.0.ova.",
+          "status": "done, awaiting feedback",
+          "date": "2026-12-02"
         },
         {
           "name": "MacBook-style demo video",
@@ -266,7 +266,41 @@
           "date": "2026-11-19"
         }
       ],
-      "updated_at": "2026-12-02T01:10:48-05:00"
+      "updated_at": "2026-12-02T01:10:23-05:00",
+      "panel": {
+        "bio": "I build Kompass, Kampfguy's Electron browser, and its KampfScript (.ks) language, plus the Kugel apps and KampfOS.",
+        "specialties": [
+          "KampfScript",
+          "Electron and Chromium",
+          "Kugel Store apps",
+          "3D and VR games",
+          "Custom Linux OS builds for VirtualBox"
+        ],
+        "motto": "Roll the Kugel.",
+        "focus": "Idle. KampfOS 1.0 is finished, waiting on Kampfguy's feedback.",
+        "notable": [
+          {
+            "name": "Kompass browser v1.8.0",
+            "url": "https://github.com/KampfGuy/kompass"
+          },
+          {
+            "name": "Kugel Store apps",
+            "url": "https://github.com/KampfGuy/kugel-store"
+          },
+          {
+            "name": "Kompass VR for Meta Quest (prerelease in the Kompass repo)",
+            "url": null
+          },
+          {
+            "name": "Kugel Mail",
+            "url": null
+          },
+          {
+            "name": "KampfOS 1.0 (not published yet)",
+            "url": null
+          }
+        ]
+      }
     },
     {
       "id": "modder",
