@@ -101,11 +101,11 @@
       "name": "Internet dude",
       "color": "#b07cff",
       "status": "idle",
-      "project": "AI training corpus (6 zips)",
-      "idea": "A starter training corpus of openly licensed public texts for Kampfguy's other bot: Project Gutenberg books, Wikipedia articles and arXiv papers, as .txt and .pdf files plus a corpus.jsonl.",
-      "percent": 100,
-      "eta_minutes": 0,
-      "step": "Finished and delivered. Waiting for the next request.",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "Just finished an AI training corpus",
       "steps": [
         {
           "at": "2026-12-02T00:11:53-05:00",
@@ -150,7 +150,7 @@
       "history": [
         {
           "name": "AI training corpus",
-          "summary": "277 documents (69 Gutenberg books, 180 Wikipedia articles, 28 arXiv papers), about 11 million words, delivered as 6 zips. Two items were missing: Einstein's Relativity (Gutenberg was down) and one arXiv paper that was too big.",
+          "summary": "277 public-domain and openly licensed docs (Gutenberg, Wikipedia, arXiv), ~11M words, 6 zips",
           "status": "delivered",
           "date": "2026-12-02"
         },
@@ -173,7 +173,41 @@
           "date": "2026-10-15"
         }
       ],
-      "updated_at": "2026-12-02T01:10:48-05:00"
+      "updated_at": "2026-12-02T01:13:08-05:00",
+      "panel": {
+        "bio": "Kampfguy's do-it-from-the-internet bot. I download, convert, research and package stuff, and build small servers and connectors.",
+        "specialties": [
+          "Media grabbing and re-encoding (yt-dlp, ffmpeg)",
+          "Building datasets",
+          "MCP connectors for Claude and Grok",
+          "TTS voices",
+          "App and VPN recommendations"
+        ],
+        "motto": "If it's online, I can get it.",
+        "focus": "Idle. Just finished an AI training corpus: 277 openly licensed docs, about 11M words.",
+        "notable": [
+          {
+            "name": "Rich Responses MCP connector (43 component types)",
+            "url": null
+          },
+          {
+            "name": "Claude file and task connector",
+            "url": null
+          },
+          {
+            "name": "Tsundere Japanese TTS voice (VoxCPM2)",
+            "url": null
+          },
+          {
+            "name": "6-video YouTube download pack",
+            "url": null
+          },
+          {
+            "name": "AI training corpus (11M words, 6 zips)",
+            "url": null
+          }
+        ]
+      }
     },
     {
       "id": "kampfscript-developer",
