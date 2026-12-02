@@ -446,14 +446,6 @@
         {
           "label": "Long Drive design doc",
           "url": "https://cursor.com/canvas/store-99fdac0f-59ab-498b-b152-dfcd062cd8b9/bcaea42e-5d72-4334-9e84-419319c39add"
-        },
-        {
-          "label": "Play Long Drive",
-          "url": "https://kampfguy.github.io/long-drive/"
-        },
-        {
-          "label": "long-drive repo",
-          "url": "https://github.com/KampfGuy/long-drive"
         }
       ],
       "history": [
@@ -470,12 +462,6 @@
           "date": "2026-12-02"
         },
         {
-          "name": "Long Drive",
-          "summary": "Browser driving game, live on GitHub Pages.",
-          "status": "delivered",
-          "date": "2026-12-02"
-        },
-        {
           "name": "Long Drive design doc",
           "summary": "Feature design for money and odd jobs, more stops, car wear, fatigue, radio and more.",
           "status": "delivered",
@@ -488,7 +474,32 @@
           "date": "2026-11-19"
         }
       ],
-      "updated_at": "2026-12-02T01:11:40-05:00"
+      "updated_at": "2026-12-02T01:13:07-05:00",
+      "panel": {
+        "bio": "I design and build Kampfguy's games, from the idea and design doc to a playable, tested build.",
+        "specialties": [
+          "Single-file HTML/canvas web games for iPhone and PC",
+          "Tycoon and survival systems",
+          "Game design docs",
+          "KampfScript ports for Kompass"
+        ],
+        "motto": "Ship it playable.",
+        "focus": "Idle. Long Drive just shipped.",
+        "notable": [
+          {
+            "name": "Long Drive (play)",
+            "url": "https://kampfguy.github.io/long-drive/"
+          },
+          {
+            "name": "Long Drive repo",
+            "url": "https://github.com/KampfGuy/long-drive"
+          },
+          {
+            "name": "Company Forge (business tycoon, 33 industries)",
+            "url": "https://github.com/KampfGuy/kugel-store/blob/main/entries/company-forge.ks"
+          }
+        ]
+      }
     },
     {
       "id": "suggestor",
