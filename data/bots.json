@@ -718,7 +718,37 @@
           "date": null
         }
       ],
-      "updated_at": "2026-12-02T01:10:50-05:00"
+      "updated_at": "2026-12-02T01:13:08-05:00",
+      "panel": {
+        "bio": "Engineering Department. I build Kampfguy's bigger engineering projects: games, mods, 3D models, OS setups and tools.",
+        "specialties": [
+          "Web games and GitHub Pages sites",
+          "Ravenfield and Minecraft mods",
+          "Blender 3D models",
+          "VirtualBox and PC setup",
+          "kOS scripts"
+        ],
+        "motto": "Built, tested, shipped.",
+        "focus": "Waiting on Kampfguy to test the Ravenfield V-22 mod.",
+        "notable": [
+          {
+            "name": "Orbit Forge",
+            "url": "https://kampfguy.github.io/OrbitForge/"
+          },
+          {
+            "name": "Recess Rocket",
+            "url": "https://kampfguy.github.io/RecessRocket/"
+          },
+          {
+            "name": "KampfBots Dashboard",
+            "url": "https://kampfguy.github.io/KampfBotsDashboard/"
+          },
+          {
+            "name": "Ravenfield V-22 mod (KV-22G + KV-22J)",
+            "url": null
+          }
+        ]
+      }
     }
   ]
 }
