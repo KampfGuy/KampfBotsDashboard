@@ -257,6 +257,7 @@
       else pre.appendChild(highlight(String(cur.content), langOf(cur.path)));
       p.appendChild(el("div", { class: "code" }, [list, el("div", { class: "viewer" }, [vh, pre])]));
     }
+    if (rc && rc.err && files.length) p.appendChild(el("p", { class: "empty", style: "margin-top:8px;font-size:12.5px", text: "Couldn't list files from GitHub (" + rc.err + "). Showing embedded snippets only." }));
     if (repo) p.appendChild(el("p", { style: "margin-top:10px;font-size:13px" }, [el("a", { href: "https://github.com/" + repo, target: "_blank", rel: "noopener noreferrer", text: "github.com/" + repo + " ↗" })]));
     return p;
   }
