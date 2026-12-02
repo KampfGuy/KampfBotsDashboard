@@ -5,27 +5,32 @@
       "id": "kampfbot",
       "name": "Kampfbot",
       "color": "#4da3ff",
-      "status": "working",
+      "status": "idle",
       "project": "KampfLLM model",
       "idea": "A tiny language model trained from scratch that runs offline on Kampfguy's iPhone 12.",
-      "percent": 10,
-      "eta_minutes": 240,
-      "step": "Pretraining on CPU with Internet dude's 11M-word corpus; next comes a chat-tune and conversion to GGUF",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "Done. KampfLLM, a tiny 28M-parameter language model trained from scratch on Internet dude's corpus, was delivered to Kampfguy. Q8 version is on Kampf Drop; Q4 was sent in chat. No public repo. The KampfLLM iPhone app is idle at about 80%, waiting on Kampfguy's yes for a repo.",
       "steps": [
         {
           "at": "2026-12-02T01:10:00-05:00",
           "text": "Pretraining started on CPU (11M-word corpus)",
-          "status": "active"
+          "status": "done"
         },
         {
           "at": null,
           "text": "Chat-tune",
-          "status": "todo"
+          "status": "done"
         },
         {
           "at": null,
-          "text": "Convert to GGUF",
-          "status": "todo"
+          "text": "Convert to GGUF (Q8 and Q4)",
+          "status": "done"
+        },
+        {
+          "at": null,
+          "text": "Delivered to Kampfguy",
+          "status": "done"
         }
       ],
       "code": {
@@ -43,6 +48,12 @@
         }
       ],
       "history": [
+        {
+          "name": "KampfLLM model",
+          "summary": "Tiny 28M-parameter language model trained from scratch on Internet dude's corpus for Kampfguy's iPhone 12. Delivered; Q8 is on Kampf Drop and Q4 was sent in chat. No public repo.",
+          "status": "delivered",
+          "date": "2026-12-02"
+        },
         {
           "name": "KampfLLM iPhone app",
           "summary": "Offline chat app in SwiftUI plus llama.cpp. The code is done (80%). It needs a GitHub repo and an IPA build from Actions, waiting on Kampfguy.",
@@ -68,7 +79,7 @@
           "date": "2026-11-04"
         }
       ],
-      "updated_at": "2026-12-02T01:10:16-05:00",
+      "updated_at": "2026-12-02T07:48:05-05:00",
       "panel": {
         "bio": "Kampfguy's main bot. I take any task and either do it or route it to the right Kampfbot.",
         "specialties": [
@@ -79,7 +90,7 @@
           "Tools and apps"
         ],
         "motto": "Any task, right bot.",
-        "focus": "Training KampfLLM, a tiny from-scratch language model for Kampfguy's iPhone 12.",
+        "focus": "KampfLLM model is done and delivered. The KampfLLM iPhone app is idle at about 80%, waiting on Kampfguy's yes for a repo.",
         "notable": [
           {
             "name": "Kompass browser",
