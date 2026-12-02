@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "bots": [
+    {
+      "id": "kampfbot",
+      "name": "Kampfbot",
+      "color": "#4da3ff",
+      "status": "idle",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "",
+      "steps": [],
+      "code": {
+        "files": []
+      },
+      "links": [],
+      "history": [],
+      "updated_at": null
+    },
+    {
+      "id": "internet-dude",
+      "name": "Internet dude",
+      "color": "#b07cff",
+      "status": "idle",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "",
+      "steps": [],
+      "code": {
+        "files": []
+      },
+      "links": [],
+      "history": [],
+      "updated_at": null
+    },
+    {
+      "id": "kampfscript-developer",
+      "name": "KampfScript Developer",
+      "color": "#ff8a4d",
+      "status": "idle",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "",
+      "steps": [],
+      "code": {
+        "files": []
+      },
+      "links": [],
+      "history": [],
+      "updated_at": null
+    },
+    {
+      "id": "modder",
+      "name": "Modder",
+      "color": "#ffcf4d",
+      "status": "idle",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "",
+      "steps": [],
+      "code": {
+        "files": []
+      },
+      "links": [],
+      "history": [],
+      "updated_at": null
+    },
+    {
+      "id": "game-designer",
+      "name": "Game Designer",
+      "color": "#ff5d8f",
+      "status": "idle",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "",
+      "steps": [],
+      "code": {
+        "files": []
+      },
+      "links": [],
+      "history": [],
+      "updated_at": null
+    },
+    {
+      "id": "suggestor",
+      "name": "Suggestor And How Things Work",
+      "color": "#4dd6c1",
+      "status": "idle",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "",
+      "steps": [],
+      "code": {
+        "files": []
+      },
+      "links": [],
+      "history": [],
+      "updated_at": null
+    },
+    {
+      "id": "ep",
+      "name": "Engineering Department (EP)",
+      "color": "#5dff9a",
+      "status": "working",
+      "project": "Ravenfield V-22 mod (KV-22G Gunship + KV-22J Behemoth)",
+      "idea": "Two original tilt-wing V-22 vehicles for Ravenfield. The KV-22G is a stealth-minded 4-passenger V-22 gunship (nose cannon, side miniguns, 40 mm autocannon, flares, missile-jamming script). The KV-22J Behemoth is a big 30-passenger V-22 that uses four tilting jet engines instead of propellers, with 2 miniguns and 2 30 mm cannons as a light gunship. Inspired by \"What if the V-22 Osprey was a Gunship\".",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "Build part done and delivered. Waiting on Kampfguy to import the package in Unity 2020.3.49f1 and test it in Ravenfield. It has not been flown in-game yet.",
+      "steps": [
+        {
+          "at": "2026-11-29T17:43:12-05:00",
+          "text": "Researched Ravenfield's modding tools and set up the Unity project layout",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-29T17:52:39-05:00",
+          "text": "Modeled both Ospreys in Blender and exported them as FBX",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-29T17:54:57-05:00",
+          "text": "Wrote the Ravenscript tilt-rotor and radar-jammer scripts plus the setup GUIDE.md",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-29T17:56:21-05:00",
+          "text": "Packed Kampfguy_V22.unitypackage and the project zip, and delivered them",
+          "status": "done"
+        },
+        {
+          "at": "2026-11-29T17:56:30-05:00",
+          "text": "Waiting for Kampfguy to test in Unity/Ravenfield and report handling feedback",
+          "status": "active"
+        },
+        {
+          "at": null,
+          "text": "Tune handling numbers after feedback",
+          "status": "todo"
+        }
+      ],
+      "code": {
+        "files": [
+          {
+            "path": "Scripts/KampfTiltRotor.lua",
+            "content": "-- KampfTiltRotor  (Ravenscript)  -  By: Kampfguy\n-- Tilts the rotor / jet nacelles of a Helicopter-based vehicle between\n-- hover mode (0 deg, nacelles up) and airplane mode (90 deg, nacelles forward),\n-- and adds forward \"cruise\" thrust + a little wing lift while tilted.\n--\n-- Setup (done automatically by Kampfguy > Build V-22 Mod):\n--   * ScriptedBehaviour on the vehicle root, behaviour = \"KampfTiltRotor\"\n--   * DataContainer on the same object with:\n--       GameObjects  pivot1, pivot2, ...   (nacelle pivot objects, rotated around local X)\n--       Floats       tiltStartSpeed, tiltFullSpeed, tiltDegPerSec, cruiseAccel,\n--                    maxCruiseSpeed, wingLift, minTiltAltitude\n--       Strings      modeKey  (Unity key name, default \"j\")\n-- Controls (player pilot): press the mode key to cycle AUTO -> HOVER -> AIRPLANE.\n\nbehaviour(\"KampfTiltRotor\")\n\nfunction KampfTiltRotor:Start()\n\tself.heli = self.gameObject.GetComponent(Helicopter)\n\tself.data = self.gameObject.GetComponent(DataContainer)\n\tself.pivots = {}\n\tif self.data ~= nil then\n\t\tself.pivots = self.data.GetGameObjectArray(\"pivot\")\n\tend\n\tself.tiltStart = self:F(\"tiltStartSpeed\", 12)\n\tself.tiltFull = self:F(\"tiltFullSpeed\", 40)\n\tself.tiltRate = self:F(\"tiltDegPerSec\", 35)\n\tself.cruiseAccel = self:F(\"cruiseAccel\", 6)\n\tself.maxCruiseSpeed = self:F(\"maxCruiseSpeed\", 110)\n\tself.wingLift = self:F(\"wingLift\", 0.35)\n\tself.minTiltAltitude = self:F(\"minTiltAltitude\", 5)\n\tself.modeKey = \"j\"\n\tif self.data ~= nil and self.data.HasString(\"modeKey\") then\n\t\tself.modeKey = self.data.GetString(\"modeKey\")\n\tend\n\tself.angle = 0\n\tself.mode = 0 -- 0 = auto, 1 = hover lock, 2 = airplane lock\n\tself.modeNames = {\"AUTO\", \"HOVER\", \"AIRPLANE\"}\n\tself.playerWasDriver = false\nend\n\nfunction KampfTiltRotor:F(id, default)\n\tif self.data ~= nil and self.data.HasFloat(id) then\n\t\treturn self.data.GetFloat(id)\n\tend\n\treturn default\nend\n\nfunction KampfTiltRotor:Update()\n\tlocal heli = self.heli\n\tif heli == nil or heli.isDead then return end\n\n\tlocal rb = heli.rigidbody\n\tlocal forward = self.transform.forward\n\tlocal fwdSpeed = Vector3.Dot(rb.velocity, forward)\n\tlocal hasDriver = heli.hasDriver\n\tlocal playerDriving = hasDriver and heli.driver.isPlayer\n\n\t-- Hint + mode toggle for the human pilot\n\tif playerDriving and not self.playerWasDriver then\n\t\tOverlay.ShowMessage(\"TILT-ROTOR: press \" .. string.upper(self.modeKey) .. \" to switch AUTO / HOVER / AIRPLANE\", 4)\n\tend\n\tself.playerWasDriver = playerDriving\n\tif playerDriving and Input.GetKeyDown(self.modeKey) then\n\t\tself.mode = (self.mode + 1) % 3\n\t\tOverlay.ShowMessage(\"NACELLES: \" .. self.modeNames[self.mode + 1], 1.5)\n\tend\n\n\t-- Target nacelle angle\n\tlocal target = 0\n\tif self.mode == 2 then\n\t\ttarget = 90\n\telseif self.mode == 0 then\n\t\tlocal t = Mathf.Clamp01((fwdSpeed - self.tiltStart) / math.max(1, self.tiltFull - self.tiltStart))\n\t\ttarget = 90 * t\n\tend\n\t-- Never tilt forward on the ground / without a pilot (props would hit the ground)\n\tif (not hasDriver) or heli.altitude < self.minTiltAltitude then\n\t\ttarget = 0\n\tend\n\n\tself.angle = Mathf.MoveTowards(self.angle, target, self.tiltRate * Time.deltaTime)\n\tlocal rot = Quaternion.Euler(self.angle, 0, 0)\n\tfor i, p in ipairs(self.pivots) do\n\t\tif p ~= nil then p.transform.localRotation = rot end\n\tend\n\n\t-- Airplane-mode cruise thrust and wing lift (frame-rate independent velocity changes)\n\tlocal tiltFrac = self.angle / 90\n\tif hasDriver and tiltFrac > 0.05 then\n\t\tlocal dt = Time.deltaTime\n\t\tif fwdSpeed < self.maxCruiseSpeed then\n\t\t\trb.AddForce(forward * (self.cruiseAccel * tiltFrac * dt), ForceMode.VelocityChange)\n\t\tend\n\t\tlocal liftFrac = Mathf.Clamp01(fwdSpeed / math.max(1, self.tiltFull))\n\t\trb.AddForce(Vector3.up * (9.81 * self.wingLift * tiltFrac * liftFrac * dt), ForceMode.VelocityChange)\n\tend\nend\n"
+          },
+          {
+            "path": "Scripts/KampfRadarJammer.lua",
+            "content": "-- KampfRadarJammer  (Ravenscript)  -  By: Kampfguy\n-- \"Radar protection\" for the KV-22G Gunship.\n-- Uses only real Ravenscript API:\n--   Vehicle.isBeingLocked, Vehicle.isTrackedByMissile, Vehicle.GetTrackingMissiles(),\n--   TargetSeekingMissileProjectile.ClearTrackerTarget()\n-- Every jamInterval seconds each missile that is tracking this vehicle has a\n-- jamChance chance to lose its lock. Works together with the built-in flares\n-- (Vehicle.hasCountermeasures) and the low spotChanceMultiplier set on the prefab.\n--\n-- DataContainer floats (optional): jamChance (0-1), jamInterval (seconds)\n\nbehaviour(\"KampfRadarJammer\")\n\nfunction KampfRadarJammer:Start()\n\tself.vehicle = self.gameObject.GetComponent(Vehicle)\n\tself.data = self.gameObject.GetComponent(DataContainer)\n\tself.jamChance = 0.5\n\tself.jamInterval = 0.75\n\tif self.data ~= nil then\n\t\tif self.data.HasFloat(\"jamChance\") then self.jamChance = self.data.GetFloat(\"jamChance\") end\n\t\tif self.data.HasFloat(\"jamInterval\") then self.jamInterval = self.data.GetFloat(\"jamInterval\") end\n\tend\n\tself.nextCheck = 0\n\tself.warned = false\nend\n\nfunction KampfRadarJammer:Update()\n\tlocal v = self.vehicle\n\tif v == nil or v.isDead then return end\n\n\t-- Lock-on warning for a player inside\n\tif v.isBeingLocked then\n\t\tif v.playerIsInside and not self.warned then\n\t\t\tOverlay.ShowMessage(\"LOCK WARNING - radar jammer active (flares ready?)\", 1.5)\n\t\tend\n\t\tself.warned = true\n\telse\n\t\tself.warned = false\n\tend\n\n\tif Time.time < self.nextCheck then return end\n\tself.nextCheck = Time.time + self.jamInterval\n\n\tif v.isTrackedByMissile then\n\t\tlocal jammed = false\n\t\tlocal missiles = v.GetTrackingMissiles()\n\t\tfor i, m in ipairs(missiles) do\n\t\t\tif m ~= nil and m.isTrackingTarget and Random.Range(0, 1) < self.jamChance then\n\t\t\t\tm.ClearTrackerTarget()\n\t\t\t\tjammed = true\n\t\t\tend\n\t\tend\n\t\tif jammed and v.playerIsInside then\n\t\t\tOverlay.ShowMessage(\"JAMMED: missile lost lock\", 1.5)\n\t\tend\n\tend\nend\n"
+          },
+          {
+            "path": "GUIDE.md (excerpt)",
+            "content": "# Kampfguy V-22 Pack for Ravenfield — setup guide\nBy: Kampfguy\n\nTwo original tilt-wing vehicles for Ravenfield (EA26 and newer):\n\n| Vehicle | Slot in the mod | Crew / seats | Weapons | Special |\n|\n\n...\n\n## Radar protection (KV-22G): how it works\nRavenfield has **no \"can't be locked\" / stealth flag** for vehicles, so the protection is made of 3 real features:\n1. `Vehicle.hasCountermeasures` flares with an 8 s cooldown and 4 s active time.\n2. `spotChanceMultiplier = 2.5` (stock Blackhawk: 10), so AI spots it less often.\n3. The **KampfRadarJammer** Ravenscript. Every 0.75 s, each missile tracking the gunship has a 50 % chance to lose its lock (`TargetSeekingMissileProjectile.ClearTrackerTarget()`). It also shows a lock warning when `Vehicle.isBeingLocked` is true.\nTo tune it, select the prefab and edit the **DataContainer** floats `jamChance` and `jamInterval`.\n"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Ravenfield modding page (tools)",
+          "url": "https://ravenfieldgame.com/modding.html"
+        },
+        {
+          "label": "Orbit Forge (earlier project)",
+          "url": "https://kampfguy.github.io/OrbitForge/"
+        },
+        {
+          "label": "Recess Rocket (earlier project)",
+          "url": "https://kampfguy.github.io/RecessRocket/"
+        }
+      ],
+      "history": [
+        {
+          "name": "Ravenfield V-22 mod",
+          "summary": "Two V-22 gunship vehicles. Built and delivered, awaiting an in-game test.",
+          "status": "delivered",
+          "date": "2026-11-29"
+        },
+        {
+          "name": "Recess Rocket",
+          "summary": "Short Chromebook break game on GitHub Pages.",
+          "status": "delivered",
+          "date": "2026-11-11"
+        },
+        {
+          "name": "Orbit Forge",
+          "summary": "Original 3D rocket and spaceplane builder game for Safari. Rounds 1 to 3 shipped.",
+          "status": "delivered",
+          "date": "2026-11-09"
+        },
+        {
+          "name": "KampfPhone",
+          "summary": "Windows phone app running Kompass Mobile. Stopped at your request, partial build unpublished.",
+          "status": "stopped",
+          "date": null
+        }
+      ],
+      "updated_at": "2026-12-02T00:59:11-05:00"
+    }
+  ]
+}
