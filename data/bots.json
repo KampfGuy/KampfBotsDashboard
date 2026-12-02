@@ -490,12 +490,6 @@
       ],
       "history": [
         {
-          "name": "Company Forge",
-          "summary": "A business tycoon game in the Kugel Store.",
-          "status": "done",
-          "date": null
-        },
-        {
           "name": "Long Drive",
           "summary": "A mobile-first web road-trip survival game. You drive a white Camry from rural Oklahoma, pick roads at forks on a map, and manage fuel, hunger and thirst through a 5-minute day/night cycle.",
           "status": "done, live",
@@ -514,7 +508,7 @@
           "date": "2026-11-19"
         }
       ],
-      "updated_at": "2026-12-02T01:13:07-05:00",
+      "updated_at": "2026-12-02T01:13:18-05:00",
       "panel": {
         "bio": "I design and build Kampfguy's games, from the idea and design doc to a playable, tested build.",
         "specialties": [
