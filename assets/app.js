@@ -69,7 +69,7 @@
   function langOf(path) {
     var m = /\.([a-z0-9]+)(?:\s|\(|$)/i.exec(path.replace(/\s*\(.*\)$/, "") + " ");
     var e = m ? m[1].toLowerCase() : "";
-    return { lua: "lua", txt: "plain", js: "js", mjs: "js", ts: "js", py: "py", cs: "cs", json: "json", md: "md", html: "plain" }[e] || "plain";
+    return { lua: "lua", txt: "plain", js: "js", mjs: "js", ts: "js", py: "py", cs: "cs", java: "cs", json: "json", md: "md", html: "plain" }[e] || "plain";
   }
   function tokenize(text, lang) {
     var out = [];
