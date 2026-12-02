@@ -1,6 +1,6 @@
 # Kampf Bots Dashboard
 
-A static, dark, mobile-first dashboard that tracks 7 Grok Bots. Each bot is a circle avatar with a ring: **green (pulsing) = working on a project, grey = idle**. Tap a bot to open its personal dashboard (`#/bot/<id>`): status, project and idea, progress and ETA, current step, timeline, code viewer with syntax highlighting, links, project history and last-updated time.
+A static, dark, mobile-first dashboard that tracks 7 Grok Bots. Each bot is a circle avatar with a ring: **green (pulsing) = working on a project, grey = idle**. Tap a bot to open its personal dashboard (`#/bot/<id>`): a pinned personal-dashboard panel, status, project and idea, progress and ETA, current step, timeline, code viewer with syntax highlighting, links, project history and last-updated time.
 
 By: Kampfguy
 
@@ -39,6 +39,10 @@ No build step, no dependencies, no analytics or external tracking. The page only
       "history": [                    // recent projects, newest first
         { "name": "…", "summary": "…", "status": "delivered", "date": "2026-11-29" }  // status is free text; delivered/done/stopped are colored
       ],
+      "panel": {                      // always-visible personal dashboard, pinned at the top of the bot page
+        "bio": "…", "specialties": ["…"], "motto": "…",   // motto also shows as a teaser on the main grid card
+        "focus": "…", "notable": [ { "name": "…", "url": "https://…" } ]   // url may be null
+      },
       "updated_at": "2026-12-02T01:10:00-05:00"   // ISO 8601, or null if never reported
     }
   ]
@@ -62,6 +66,7 @@ Merge rules:
 - Scalars (`name color status project idea percent eta_minutes step updated_at`) replace the old value.
 - `steps`, `links`, `history` replace the whole list; `+steps` / `+links` append items and `+history` prepends items.
 - `code` is merged: `code.repo` / `code.ref` replace (null removes them); `code.files` merges by `path` (same path replaces, `"content": null` deletes); `code.files_replace` replaces all files.
+- `panel` is merged as an object: only the keys you give are replaced (a list inside is replaced whole). Example: `update_bot.py modder '{"panel":{"focus":"Tuning FPS"}}'`.
 - `updated_at` is set to now unless the patch provides it. `id` can't change. Unknown keys and invalid values (bad status, percent outside 0-100…) are rejected before anything is written.
 - Going idle doesn't clear the project; send the fields you want cleared (`"project":"","idea":"","percent":0,"eta_minutes":null,"step":""`).
 
