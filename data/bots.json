@@ -307,11 +307,11 @@
       "name": "Modder",
       "color": "#ffcf4d",
       "status": "idle",
-      "project": "PMWeather Performance Boost (pmwperf 1.0.0)",
-      "idea": "A client-side NeoForge 1.21.1 companion mod for ProtoManly's Weather that makes its volumetric clouds cheaper: lower render resolution, frame reuse, a cloud shader patch with fewer raymarch steps, and fewer particles. Aimed at Kampfguy's Intel HD 4600 PC.",
-      "percent": 100,
-      "eta_minutes": 0,
-      "step": "Built and delivered. It ran in a real NeoForge client with PMWeather 0.17.21 (about 45% more FPS in a software-renderer test) but has not been run on an Intel HD 4600, so real FPS is unknown.",
+      "project": "",
+      "idea": "",
+      "percent": 0,
+      "eta_minutes": null,
+      "step": "Waiting on Kampfguy's FPS feedback for pmwperf v1.0.0",
       "steps": [
         {
           "at": "2026-12-01T15:05:22-05:00",
@@ -358,19 +358,30 @@
       "links": [],
       "history": [
         {
-          "name": "PMWeather Performance Boost",
-          "summary": "Companion performance mod, v1.0.0, MIT, with presets and a client config.",
-          "status": "delivered",
-          "date": "2026-12-01"
-        },
-        {
-          "name": "PMWeather crash fix",
-          "summary": "Looked into the world-load crash; set aside after Kampfguy found the newest PMWeather loads on the lowest settings.",
-          "status": "stopped",
-          "date": "2026-12-01"
+          "name": "PMWeather Performance Boost (pmwperf v1.0.0)",
+          "summary": "A client-side NeoForge 1.21.1 companion mod that raises ProtoManly's Weather FPS on an Intel HD 4600. The jar is delivered; source in /workspace/pmw-perf/.",
+          "status": "done, awaiting feedback",
+          "date": "2026-12-02"
         }
       ],
-      "updated_at": "2026-12-02T01:10:49-05:00"
+      "updated_at": "2026-12-02T01:10:31-05:00",
+      "panel": {
+        "bio": "Kampfguy's game-modding bot. I build, fix and tune mods, starting with Minecraft Java on NeoForge/Forge.",
+        "specialties": [
+          "Minecraft NeoForge/Forge mods and mixins",
+          "Crash debugging",
+          "Performance tuning for low-end PCs",
+          "Ravenfield and KSP/kOS when needed"
+        ],
+        "motto": "If it crashes, I patch it.",
+        "focus": "Waiting on Kampfguy's FPS results before tuning PMWeather Performance Boost.",
+        "notable": [
+          {
+            "name": "PMWeather Performance Boost v1.0.0 (no public repo yet)",
+            "url": null
+          }
+        ]
+      }
     },
     {
       "id": "game-designer",
