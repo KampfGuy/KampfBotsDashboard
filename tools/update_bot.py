@@ -17,6 +17,8 @@ Merge rules (patch -> existing bot):
     "+history" prepends items (newest first), "+links" appends items.
   * "code" is merged: code.repo replaces; code.files are merged BY PATH (same path replaces that file,
     new path is added). A file with "content": null deletes it. Use "code": {"files_replace": [...]} to replace all files.
+  * "panel" (the always-visible personal dashboard: bio, specialties[], motto, focus, notable[{name,url|null}]) is
+    merged as an object: only the keys you give are replaced (lists inside are replaced whole), the others are kept.
   * "id" cannot be changed. updated_at is set to the current time unless the patch gives one.
   * Sending "status":"idle" does not clear the project; send project/idea/etc. explicitly to clear them.
   * Unknown keys are rejected so typos don't silently pass.
@@ -27,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "bots.json")
 SCALARS = {"name", "color", "status", "project", "idea", "percent", "eta_minutes", "step", "updated_at"}
 LISTS = {"steps", "links", "history"}
+PANEL_KEYS = {"bio", "specialties", "motto", "focus", "notable"}
 APPEND = {"+steps": ("steps", False), "+links": ("links", False), "+history": ("history", True)}
 
 
@@ -46,6 +49,16 @@ def validate(bot):
     for k in ("name", "project", "idea", "step"):
         if not isinstance(bot.get(k), str):
             die(k + " must be a string")
+    pn = bot.get("panel")
+    if pn is not None:
+        for k in ("bio", "motto", "focus"):
+            if k in pn and not isinstance(pn[k], str):
+                die("panel." + k + " must be a string")
+        if "specialties" in pn and not (isinstance(pn["specialties"], list) and all(isinstance(x, str) for x in pn["specialties"])):
+            die("panel.specialties must be a list of strings")
+        for n in pn.get("notable", []):
+            if not isinstance(n, dict) or not isinstance(n.get("name"), str) or not (n.get("url") is None or str(n["url"]).startswith(("http://", "https://"))):
+                die("each panel.notable needs a name and a url (http(s) or null)")
     for s in bot.get("steps", []):
         if not isinstance(s, dict) or "text" not in s or s.get("status", "todo") not in ("done", "active", "todo"):
             die("each step needs 'text' and status done|active|todo")
@@ -64,6 +77,13 @@ def merge(bot, patch):
                 die("id cannot be changed")
         elif key in SCALARS:
             bot[key] = val
+        elif key == "panel":
+            if not isinstance(val, dict):
+                die("panel must be an object")
+            bad = set(val) - PANEL_KEYS
+            if bad:
+                die("unknown panel key(s): " + ", ".join(sorted(bad)))
+            bot.setdefault("panel", {}).update(val)
         elif key in LISTS:
             if not isinstance(val, list):
                 die(key + " must be a list")

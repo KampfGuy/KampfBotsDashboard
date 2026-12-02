@@ -180,7 +180,8 @@
         el("div", { class: "name", text: b.name }),
         el("div", { class: "proj", text: b.status === "working" && b.project ? b.project : (b.project ? b.project + " (idle)" : "No active project") }),
         bar(b),
-        el("div", { class: "pct", text: b.project ? pct(b) + "%" : "Idle" })
+        el("div", { class: "pct", text: b.project ? pct(b) + "%" : "Idle" }),
+        b.panel && b.panel.motto ? el("div", { class: "motto", text: "“" + b.panel.motto + "”" }) : null
       ]);
     }));
     return el("div", null, [
@@ -231,9 +232,29 @@
     return el("div", null, [
       el("a", { class: "back", href: "#/", text: "← All bots" }),
       el("div", { class: "hero" }, [avatar(b, true), el("div", null, [el("h1", { text: b.name }), el("span", { class: "badge " + b.status }, [el("i"), b.status === "working" ? "Working" : "Idle"])])]),
+      personalPanel(b),
       el("div", { class: "panels" }, [status, prog, tl, hist, codePanel(b), links]),
       el("div", { class: "upd", text: "Last updated: " + (b.updated_at ? fmtDate(b.updated_at) + " (" + ago(b.updated_at) + ")" : "never reported") })
     ]);
+  }
+
+  /* ---------- personal dashboard panel (always visible) ---------- */
+  function personalPanel(b) {
+    var pn = b.panel && typeof b.panel === "object" ? b.panel : null;
+    var box = el("section", { class: "personal", "aria-label": b.name + " personal dashboard", style: "--accent-bot:" + b.color }, [el("h2", { text: "Personal dashboard" })]);
+    if (!pn || !(pn.bio || pn.motto || pn.focus || (pn.specialties || []).length || (pn.notable || []).length)) {
+      box.appendChild(el("p", { class: "empty", text: "This bot hasn't filled in its personal dashboard yet." }));
+      return box;
+    }
+    if (pn.motto) box.appendChild(el("p", { class: "p-motto", text: "“" + pn.motto + "”" }));
+    if (pn.bio) box.appendChild(el("p", { class: "p-bio", text: pn.bio }));
+    if (pn.focus) box.appendChild(el("div", { class: "p-focus" }, [el("span", { class: "k", text: "Focus right now" }), el("span", { text: pn.focus })]));
+    if ((pn.specialties || []).length) box.appendChild(el("div", { class: "p-block" }, [el("span", { class: "k", text: "Specialties" }), el("div", { class: "chips" }, pn.specialties.map(function (t) { return el("span", { class: "chip", text: t }); }))]));
+    if ((pn.notable || []).length) box.appendChild(el("div", { class: "p-block" }, [el("span", { class: "k", text: "Notable work" }), el("ul", { class: "notable" }, pn.notable.map(function (n) {
+      var name = n && n.name ? n.name : "";
+      return el("li", null, [n && n.url ? el("a", { href: safeUrl(n.url), target: "_blank", rel: "noopener noreferrer", text: name + " ↗" }) : el("span", { text: name })]);
+    }))]));
+    return box;
   }
 
   /* ---------- code panel ---------- */
