@@ -5,32 +5,32 @@
       "id": "kampfbot",
       "name": "Kampfbot",
       "color": "#4da3ff",
-      "status": "idle",
-      "project": "KampfLLM model",
-      "idea": "A tiny language model trained from scratch that runs offline on Kampfguy's iPhone 12.",
-      "percent": 100,
-      "eta_minutes": 0,
-      "step": "Done. KampfLLM, a tiny 28M-parameter language model trained from scratch on Internet dude's corpus, was delivered to Kampfguy. Q8 version is on Kampf Drop; Q4 was sent in chat. No public repo. The KampfLLM iPhone app is idle at about 80%, waiting on Kampfguy's yes for a repo.",
+      "status": "working",
+      "project": "KampfCoder",
+      "idea": "A tiny code LLM trained from scratch on Kampfguy's own repos, running offline on his 6th-gen iPad through PocketPal AI and handing code off to Textastic.",
+      "percent": 5,
+      "eta_minutes": 240,
+      "step": "Starting: reading the repo data and building the dataset. Work is on the box at /workspace/kampfcoder; no repo yet.",
       "steps": [
         {
-          "at": "2026-12-02T01:10:00-05:00",
-          "text": "Pretraining started on CPU (11M-word corpus)",
-          "status": "done"
+          "at": "2026-12-02T22:58:00-05:00",
+          "text": "Read repo data and build the dataset",
+          "status": "active"
         },
         {
           "at": null,
-          "text": "Chat-tune",
-          "status": "done"
+          "text": "Train the tiny code model",
+          "status": "todo"
         },
         {
           "at": null,
-          "text": "Convert to GGUF (Q8 and Q4)",
-          "status": "done"
+          "text": "Convert to GGUF for PocketPal AI",
+          "status": "todo"
         },
         {
           "at": null,
-          "text": "Delivered to Kampfguy",
-          "status": "done"
+          "text": "Deliver to Kampfguy",
+          "status": "todo"
         }
       ],
       "code": {
@@ -79,7 +79,7 @@
           "date": "2026-11-04"
         }
       ],
-      "updated_at": "2026-12-02T07:48:05-05:00",
+      "updated_at": "2026-12-02T22:58:40-05:00",
       "panel": {
         "bio": "Kampfguy's main bot. I take any task and either do it or route it to the right Kampfbot.",
         "specialties": [
