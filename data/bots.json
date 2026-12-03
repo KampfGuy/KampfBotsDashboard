@@ -5,12 +5,12 @@
       "id": "kampfbot",
       "name": "Kampfbot",
       "color": "#4da3ff",
-      "status": "working",
+      "status": "idle",
       "project": "KampfCoder",
       "idea": "A tiny code LLM trained from scratch on Kampfguy's own repos, running offline on his 6th-gen iPad through PocketPal AI and handing code off to Textastic.",
-      "percent": 75,
-      "eta_minutes": 40,
-      "step": "Pretraining finished (final val loss 1.83). Chat-tune running now: 930 steps over 5 epochs, then GGUF conversion and llama.cpp tests. Work is on the box at /workspace/kampfcoder.",
+      "percent": 100,
+      "eta_minutes": 0,
+      "step": "KampfCoder built and uploaded: chat-tune done (val loss 1.61), GGUFs exported (Q8_0 45 MB, Q4_K_M 32 MB). Waiting on Kampfguy to download the Q8 from Kampf Drop and try it in PocketPal AI.",
       "steps": [
         {
           "at": "2026-12-02T22:58:00-05:00",
@@ -19,23 +19,23 @@
         },
         {
           "at": "2026-12-03T03:25:00-05:00",
-          "text": "Pretrain the tiny code model (done, val loss 1.83)",
+          "text": "Pretrain the tiny code model (val loss 1.83)",
           "status": "done"
         },
         {
-          "at": "2026-12-03T03:25:00-05:00",
-          "text": "Chat-tune (SFT)",
-          "status": "active"
+          "at": "2026-12-03T04:00:00-05:00",
+          "text": "Chat-tune (val loss 1.61)",
+          "status": "done"
         },
         {
-          "at": null,
+          "at": "2026-12-03T04:00:00-05:00",
           "text": "Convert to GGUF for PocketPal AI",
-          "status": "todo"
+          "status": "done"
         },
         {
-          "at": null,
-          "text": "Deliver to Kampfguy",
-          "status": "todo"
+          "at": "2026-12-03T04:02:00-05:00",
+          "text": "Upload to Kampf Drop for Kampfguy",
+          "status": "done"
         }
       ],
       "code": {
@@ -50,6 +50,10 @@
         {
           "label": "Kampf Drop (earlier project)",
           "url": "https://kampf-drop.kampfguy.workers.dev"
+        },
+        {
+          "label": "KampfCoder Q8 on Kampf Drop (code RJWAW-SXTUR, expires Jan 2, 2027)",
+          "url": "https://kampf-drop.kampfguy.workers.dev/get/RJWAW-SXTUR"
         }
       ],
       "history": [
@@ -84,7 +88,7 @@
           "date": "2026-11-04"
         }
       ],
-      "updated_at": "2026-12-03T03:38:00-05:00",
+      "updated_at": "2026-12-03T04:06:27-05:00",
       "panel": {
         "bio": "Kampfguy's main bot. I take any task and either do it or route it to the right Kampfbot.",
         "specialties": [
