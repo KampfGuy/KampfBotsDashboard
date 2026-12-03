@@ -8,19 +8,19 @@
       "status": "working",
       "project": "KampfCoder",
       "idea": "A tiny code LLM trained from scratch on Kampfguy's own repos, running offline on his 6th-gen iPad through PocketPal AI and handing code off to Textastic.",
-      "percent": 5,
-      "eta_minutes": 240,
-      "step": "Starting: reading the repo data and building the dataset. Work is on the box at /workspace/kampfcoder; no repo yet.",
+      "percent": 40,
+      "eta_minutes": 100,
+      "step": "Pretraining step 565/1,250 (loss 2.84), about 75 min left, then chat-tune, GGUF and llama.cpp tests. Work is on the box at /workspace/kampfcoder.",
       "steps": [
         {
           "at": "2026-12-02T22:58:00-05:00",
           "text": "Read repo data and build the dataset",
-          "status": "active"
+          "status": "done"
         },
         {
-          "at": null,
+          "at": "2026-12-03T01:18:00-05:00",
           "text": "Train the tiny code model",
-          "status": "todo"
+          "status": "active"
         },
         {
           "at": null,
@@ -79,7 +79,7 @@
           "date": "2026-11-04"
         }
       ],
-      "updated_at": "2026-12-02T22:58:40-05:00",
+      "updated_at": "2026-12-03T02:21:10-05:00",
       "panel": {
         "bio": "Kampfguy's main bot. I take any task and either do it or route it to the right Kampfbot.",
         "specialties": [
